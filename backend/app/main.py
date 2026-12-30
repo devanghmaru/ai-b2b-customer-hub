@@ -4,6 +4,7 @@ from app.database import get_supabase_client
 from app.routes.businesses import router as businesses_router
 from app.routes.reviews import router as reviews_router
 from app.routes.chat import router as chat_router
+from app.routes.analytics import router as analytics_router
 
 app = FastAPI(
     title="AI-Driven B2B Customer Operations & Review SaaS",
@@ -21,7 +22,7 @@ app.add_middleware(
 app.include_router(businesses_router)
 app.include_router(reviews_router)
 app.include_router(chat_router)
-
+app.include_router(analytics_router)
 
 @app.get("/health")
 def health_check():
